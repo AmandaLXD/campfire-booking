@@ -1,0 +1,3381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campfire — Book a Session with Amanda</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-deep: #0d1a0d;
+    --bg-card: rgba(15, 20, 15, 0.65);
+    --bg-card-hover: rgba(20, 30, 20, 0.75);
+    --bg-input: rgba(20, 30, 20, 0.7);
+    --accent: #f59e42;
+    --accent-glow: #ffc170;
+    --accent-dim: #d07c20;
+    --cyan: #ffd6a0;
+    --cyan-dim: #e8a050;
+    --pink: #ff9800;
+    --green: #66bb6a;
+    --orange: #ffb74d;
+    --text: #f5f0e8;
+    --text-dim: #c8b8a0;
+    --text-faint: #7a6a55;
+    --border: rgba(255,255,255,0.08);
+    --border-glow: rgba(255,200,120,0.2);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.5);
+    --shadow-glow: 0 0 30px rgba(245,158,66,0.15);
+    --glass: blur(12px) saturate(1.4);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .app { position: relative; z-index: 1; }
+
+  /* ===== ADMIN PANEL ===== */
+  .admin-view { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-icon {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--accent), var(--cyan));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 0 20px rgba(245,158,66,0.3);
+  }
+
+  .logo h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff, var(--accent-glow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .logo p {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  .header-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+  .btn {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(245,158,66,0.3);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 4px 24px rgba(245,158,66,0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--border-glow); color: var(--text); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent-glow);
+    border: 1px solid var(--accent);
+  }
+  .btn-outline:hover { background: rgba(245,158,66,0.1); }
+
+  .btn-sm { padding: 7px 14px; font-size: 13px; }
+  .btn-danger { background: rgba(255,80,80,0.15); color: #ff6b6b; border: 1px solid rgba(255,80,80,0.2); }
+  .btn-danger:hover { background: rgba(255,80,80,0.25); }
+
+  /* Theme selector */
+  .theme-select {
+    background: var(--bg-input);
+    -webkit-backdrop-filter: var(--glass);
+    backdrop-filter: var(--glass);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-family: 'Space Grotesk', sans-serif;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .theme-select:hover { border-color: var(--border-glow); }
+  .theme-select option { background: #1a2a1a; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-card);
+    -webkit-backdrop-filter: var(--glass);
+    backdrop-filter: var(--glass);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+    margin-bottom: 32px;
+    border: 1px solid var(--border);
+    width: fit-content;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-dim);
+    transition: all 0.2s;
+    border: none;
+    background: transparent;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(245,158,66,0.3);
+  }
+
+  .tab:not(.active):hover { color: var(--text); background: rgba(255,255,255,0.03); }
+
+  /* Cards — glassmorphism */
+  .card {
+    background: var(--bg-card);
+    -webkit-backdrop-filter: var(--glass);
+    backdrop-filter: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: all 0.2s;
+    box-shadow: var(--shadow);
+  }
+
+  .card:hover {
+    border-color: var(--border-glow);
+    box-shadow: var(--shadow), var(--shadow-glow);
+    background: var(--bg-card-hover);
+  }
+
+  /* Event Types Grid */
+  .event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .event-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .event-card[data-color="purple"]::before { background: linear-gradient(90deg, var(--accent), var(--pink)); }
+  .event-card[data-color="cyan"]::before { background: linear-gradient(90deg, var(--cyan), var(--green)); }
+  .event-card[data-color="orange"]::before { background: linear-gradient(90deg, var(--orange), var(--pink)); }
+  .event-card[data-color="green"]::before { background: linear-gradient(90deg, var(--green), var(--cyan)); }
+
+  .event-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .event-emoji { font-size: 32px; margin-bottom: 12px; }
+
+  .event-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .event-card p {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  .event-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .event-meta span { display: flex; align-items: center; gap: 6px; }
+
+  .event-card-actions {
+    display: flex;
+    gap: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .business-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(245,158,66,0.12);
+    color: var(--accent-glow);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .toggle {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background: var(--bg-input);
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+
+  .toggle.active { background: var(--accent); border-color: var(--accent); }
+
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    transition: all 0.3s;
+  }
+
+  .toggle.active::after { left: 23px; }
+
+  .new-event-card {
+    border: 2px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.3s;
+  }
+
+  .new-event-card:hover {
+    border-color: var(--accent);
+    background: rgba(245,158,66,0.05);
+  }
+
+  .new-event-card .plus {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(245,158,66,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--accent-glow);
+    margin-bottom: 12px;
+    transition: all 0.3s;
+  }
+
+  .new-event-card:hover .plus {
+    background: rgba(245,158,66,0.2);
+    transform: scale(1.1);
+  }
+
+  .new-event-card span {
+    font-size: 14px;
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  /* Bookings List */
+  .bookings-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .booking-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+  }
+
+  .booking-date {
+    text-align: center;
+    min-width: 60px;
+  }
+
+  .booking-date .day {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent-glow);
+    line-height: 1;
+  }
+
+  .booking-date .month {
+    font-size: 12px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .booking-divider {
+    width: 1px;
+    height: 48px;
+    background: var(--border);
+  }
+
+  .booking-info { flex: 1; }
+
+  .booking-info h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .booking-info p { font-size: 13px; color: var(--text-dim); }
+
+  .booking-time {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    color: var(--cyan);
+    font-weight: 500;
+  }
+
+  .booking-status {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .status-confirmed { background: rgba(0,232,143,0.1); color: var(--green); }
+  .status-pending { background: rgba(255,159,67,0.1); color: var(--orange); }
+  .status-cancelled { background: rgba(255,80,80,0.1); color: #ff6b6b; }
+
+  /* Availability */
+  .avail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+
+  .day-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+  }
+
+  .day-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    min-width: 40px;
+    font-size: 14px;
+  }
+
+  .day-times {
+    flex: 1;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .time-chip {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--text-dim);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .time-chip .remove-range {
+    cursor: pointer;
+    opacity: 0.5;
+    font-size: 14px;
+    line-height: 1;
+    transition: opacity 0.2s;
+  }
+  .time-chip .remove-range:hover { opacity: 1; color: #ff6b6b; }
+
+  .day-off { color: var(--text-faint); font-style: italic; font-size: 13px; }
+
+  /* Calendars */
+  .calendar-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .calendar-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+  }
+
+  .calendar-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .calendar-item-info { flex: 1; }
+  .calendar-item-info h4 { font-size: 14px; font-weight: 600; }
+  .calendar-item-info p { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+
+  .synced-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(0,232,143,0.1);
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  /* ===== BOOKING VIEW (Public Page) ===== */
+  .booking-view {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .booking-profile {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .booking-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--cyan));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 16px;
+    box-shadow: 0 0 30px rgba(245,158,66,0.3);
+  }
+
+  .booking-profile h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .booking-profile p { color: var(--text-dim); font-size: 14px; }
+
+  /* Business filter pills */
+  .business-filter {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .filter-pill {
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'Space Grotesk', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .filter-pill:hover { border-color: var(--accent); color: var(--text); }
+  .filter-pill.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Event Type Selection */
+  .event-type-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .event-type-option {
+    padding: 20px 24px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border-left: 4px solid transparent;
+  }
+
+  .event-type-option[data-color="purple"] { border-left-color: var(--accent); }
+  .event-type-option[data-color="cyan"] { border-left-color: var(--cyan); }
+  .event-type-option[data-color="orange"] { border-left-color: var(--orange); }
+  .event-type-option[data-color="green"] { border-left-color: var(--green); }
+
+  .event-type-option h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .event-type-option p { font-size: 13px; color: var(--text-dim); }
+  .event-type-option .duration {
+    font-size: 12px;
+    color: var(--cyan);
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  /* Calendar Picker */
+  .booking-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 700px) {
+    .booking-layout { grid-template-columns: 1fr; }
+  }
+
+  .cal-card { padding: 28px; }
+
+  .cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .cal-header h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .cal-nav { display: flex; gap: 8px; }
+
+  .cal-nav button {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 16px;
+  }
+
+  .cal-nav button:hover { border-color: var(--accent); color: var(--accent-glow); }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+  }
+
+  .cal-dow {
+    font-size: 11px;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 8px 0;
+    font-weight: 600;
+  }
+
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    color: var(--text-dim);
+    position: relative;
+  }
+
+  .cal-day:hover:not(.disabled):not(.empty) {
+    background: rgba(124,92,252,0.15);
+    color: var(--text);
+  }
+
+  .cal-day.today {
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  .cal-day.today::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--cyan);
+  }
+
+  .cal-day.selected {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(124,92,252,0.4);
+  }
+
+  .cal-day.disabled { color: var(--text-faint); cursor: default; opacity: 0.3; }
+  .cal-day.empty { cursor: default; }
+
+  .cal-day.has-slots::before {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  /* Time Slots */
+  .slots-card { padding: 28px; }
+
+  .slots-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .slots-date {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+  }
+
+  .slots-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .slots-list::-webkit-scrollbar { width: 4px; }
+  .slots-list::-webkit-scrollbar-track { background: transparent; }
+  .slots-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .slot-btn {
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .slot-btn:hover {
+    border-color: var(--accent);
+    background: rgba(124,92,252,0.08);
+    color: var(--accent-glow);
+  }
+
+  .slot-btn.selected {
+    border-color: var(--accent);
+    background: rgba(124,92,252,0.15);
+    color: var(--accent-glow);
+  }
+
+  .no-slots {
+    text-align: center;
+    color: var(--text-faint);
+    padding: 40px 20px;
+    font-size: 14px;
+  }
+
+  .no-slots .icon { font-size: 32px; margin-bottom: 12px; }
+
+  /* Booking Form */
+  .form-card {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 32px;
+  }
+
+  .form-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .form-summary {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.6;
+  }
+
+  .custom-questions-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    white-space: pre-wrap;
+  }
+
+  .custom-questions-box .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-glow);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    transition: all 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124,92,252,0.15);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .form-group select option { background: var(--bg-card); }
+
+  /* Confirmation */
+  .confirmation {
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  .confirmation-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(0,232,143,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 0 auto 24px;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+
+  .confirmation h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .confirmation p {
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .confirmation-details {
+    background: var(--bg-input);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    margin: 24px 0;
+    text-align: left;
+  }
+
+  .confirmation-details .detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 14px;
+  }
+
+  .confirmation-details .detail-row:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .detail-label { color: var(--text-dim); }
+  .detail-value { font-weight: 500; }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+  }
+
+  .modal-overlay.active { opacity: 1; visibility: visible; }
+
+  .modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    max-width: 520px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    transform: translateY(20px);
+    transition: all 0.3s;
+  }
+
+  .modal-overlay.active .modal { transform: translateY(0); }
+
+  .modal h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+  }
+
+  /* Share Link */
+  .share-box {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 8px 8px 16px;
+    margin-top: 16px;
+  }
+
+  .share-box input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    font-family: 'Space Grotesk', monospace;
+  }
+
+  .copy-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--green);
+    color: #000;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 200;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Timezone */
+  .tz-select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 20px;
+  }
+
+  .tz-select select {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Back button */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    background: none;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--text); }
+
+  /* Stats */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .stat-card { padding: 20px; text-align: center; }
+
+  .stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-glow), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .header { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .event-grid { grid-template-columns: 1fr; }
+    .avail-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .booking-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+  }
+
+  /* Color picker in modal */
+  .color-options { display: flex; gap: 10px; margin-top: 8px; }
+  .color-option {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .color-option:hover { transform: scale(1.1); }
+  .color-option.selected { border-color: #fff; box-shadow: 0 0 12px rgba(255,255,255,0.3); }
+  .color-option[data-c="purple"] { background: linear-gradient(135deg, var(--accent), var(--pink)); }
+  .color-option[data-c="cyan"] { background: linear-gradient(135deg, var(--cyan), var(--green)); }
+  .color-option[data-c="orange"] { background: linear-gradient(135deg, var(--orange), var(--pink)); }
+  .color-option[data-c="green"] { background: linear-gradient(135deg, var(--green), var(--cyan)); }
+
+  /* Emoji picker */
+  .emoji-options { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .emoji-option {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; cursor: pointer;
+    background: var(--bg-input); border: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .emoji-option:hover { background: var(--bg-card-hover); }
+  .emoji-option.selected { border-color: var(--accent); background: rgba(124,92,252,0.15); }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-dim);
+  }
+  .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-state h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; margin-bottom: 8px; color: var(--text); }
+  .empty-state p { font-size: 14px; }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-dim);
+  }
+
+  /* Range editor in modal */
+  .range-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .range-row input[type="time"] {
+    flex: 1;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+  }
+  .range-row input[type="time"]:focus {
+    border-color: var(--accent);
+  }
+  .range-row .range-remove {
+    width: 32px; height: 32px; border-radius: 8px;
+    border: 1px solid rgba(255,80,80,0.3);
+    background: rgba(255,80,80,0.1);
+    color: #ff6b6b;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .range-row .range-remove:hover { background: rgba(255,80,80,0.2); }
+
+  /* Business management in modal */
+  .biz-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+  .biz-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+  }
+  .biz-item button {
+    background: none; border: none; color: #ff6b6b; cursor: pointer; font-size: 14px;
+    opacity: 0.6; transition: opacity 0.2s;
+  }
+  .biz-item button:hover { opacity: 1; }
+  .biz-add-row { display: flex; gap: 8px; }
+  .biz-add-row input {
+    flex: 1; padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; outline: none;
+  }
+
+  /* Settings card */
+  .settings-card {
+    padding: 20px 24px;
+    max-width: 500px;
+  }
+  .settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .settings-row label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .settings-row select {
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    outline: none;
+  }
+  .settings-row select option { background: var(--bg-card); }
+
+  /* ===== BUSINESS SWITCHER ===== */
+  .biz-switcher {
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    min-width: 170px;
+  }
+  .biz-switcher:focus { border-color: var(--accent); }
+  .biz-switcher option { background: var(--bg-card); }
+
+  /* Business section headers in events tab */
+  .biz-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0 8px 0;
+    margin-top: 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 12px;
+  }
+  .biz-section-header:first-child { margin-top: 0; }
+  .biz-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .biz-event-count {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-dim);
+    margin-left: auto;
+  }
+
+  /* Color dot on booking items */
+  .booking-biz-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-right: 4px;
+  }
+
+  /* Banner for per-business availability */
+  .biz-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 20px;
+    font-size: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .biz-banner-global {
+    background: var(--bg-card);
+    border: 1px dashed var(--border);
+    color: var(--text-dim);
+  }
+  .biz-banner-custom {
+    background: var(--bg-card);
+    border: 1px solid var(--accent-dim);
+    color: var(--text);
+  }
+
+  /* Readonly day card */
+  .day-card-readonly {
+    opacity: 0.7;
+  }
+
+  /* Business item in manage modal */
+  .biz-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .biz-item:last-child { border-bottom: none; }
+</style>
+<style id="theme-styles"></style>
+</head>
+<body>
+
+<canvas id="pixelBg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;image-rendering:auto;pointer-events:none;"></canvas>
+<div class="app" id="app"></div>
+<div class="copy-toast" id="copyToast">Link copied to clipboard!</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<script>
+// ===== THEMES =====
+const THEMES = {
+  forest: {
+    label: 'Campfire',
+    icon: '🏕️',
+    vars: {
+      '--bg-deep': '#0d1a0d', '--bg-card': '#142014', '--bg-card-hover': '#1a2e1a',
+      '--bg-input': '#1a2a1a', '--accent': '#4caf50', '--accent-glow': '#81c784',
+      '--accent-dim': '#388e3c', '--cyan': '#a5d6a7', '--cyan-dim': '#66bb6a',
+      '--pink': '#ff9800', '--green': '#66bb6a', '--orange': '#ffb74d',
+      '--text': '#e0e8e0', '--text-dim': '#88aa88', '--text-faint': '#557755',
+      '--border': '#2a3e2a', '--border-glow': '#3a5e3a',
+    },
+  },
+};
+
+// ===== LOFI SCENE RENDERER =====
+function drawPixelBg(themeName) {
+  const canvas = document.getElementById('pixelBg');
+  if (!canvas) return;
+  const W = 640;
+  const H = 360;
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  let seed = 42;
+  function rand() { seed = (seed * 16807 + 0) % 2147483647; return (seed - 1) / 2147483646; }
+
+  function hexToRgb(hex) {
+    hex = hex.replace('#', '');
+    return `rgb(${parseInt(hex.substring(0,2),16)},${parseInt(hex.substring(2,4),16)},${parseInt(hex.substring(4,6),16)})`;
+  }
+
+  function rect(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+  }
+
+  function circle(cx, cy, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function ellipse(cx, cy, rx, ry, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function grad(x, y, w, h, c1, c2, vert) {
+    const g = vert ? ctx.createLinearGradient(x, y, x, y + h) : ctx.createLinearGradient(x, y, x + w, y);
+    g.addColorStop(0, c1);
+    g.addColorStop(1, c2);
+    ctx.fillStyle = g;
+    ctx.fillRect(x, y, w, h);
+  }
+
+  function grad3(x, y, w, h, c1, c2, c3) {
+    const g = ctx.createLinearGradient(x, y, x, y + h);
+    g.addColorStop(0, c1);
+    g.addColorStop(0.5, c2);
+    g.addColorStop(1, c3);
+    ctx.fillStyle = g;
+    ctx.fillRect(x, y, w, h);
+  }
+
+  function glow(cx, cy, r, color, alpha) {
+    let rr, gg, bb;
+    if (color.startsWith('#')) {
+      const hex = color.replace('#', '');
+      rr = parseInt(hex.substring(0,2),16);
+      gg = parseInt(hex.substring(2,4),16);
+      bb = parseInt(hex.substring(4,6),16);
+    } else {
+      const m = color.match(/(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+      if (m) { rr = +m[1]; gg = +m[2]; bb = +m[3]; }
+      else { rr = gg = bb = 200; }
+    }
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, `rgba(${rr},${gg},${bb},${alpha})`);
+    g.addColorStop(1, `rgba(${rr},${gg},${bb},0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+  }
+
+  function roundRect(x, y, w, h, r, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+    ctx.fill();
+  }
+
+  function star4(cx, cy, size, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(cx - size, cy, size * 2 + 1, 1);
+    ctx.fillRect(cx, cy - size, 1, size * 2 + 1);
+    ctx.fillRect(cx - 1, cy - 1, 3, 3);
+  }
+
+  function drawStringLights(x1, y1, x2, y2, sag, count, bulbColors) {
+    for (let i = 0; i <= 20; i++) {
+      const t = i / 20;
+      const x = x1 + (x2 - x1) * t;
+      const sagY = Math.sin(t * Math.PI) * sag;
+      const y = y1 + (y2 - y1) * t + sagY;
+      ctx.fillStyle = '#1a1a1a';
+      ctx.fillRect(x, y, 1, 1);
+    }
+    for (let i = 0; i < count; i++) {
+      const t = (i + 0.5) / count;
+      const x = x1 + (x2 - x1) * t;
+      const sagY = Math.sin(t * Math.PI) * sag;
+      const y = y1 + (y2 - y1) * t + sagY;
+      const c = bulbColors[i % bulbColors.length];
+      glow(x, y, 8, c, 0.25);
+      circle(x, y, 2, c);
+      circle(x, y + 1, 1.5, '#ffffff44');
+    }
+  }
+
+  // ===== FOREST — Cozy camping scene =====
+  {
+    // Deep night sky with milky way feel
+    const skyG = ctx.createLinearGradient(0, 0, 0, H * 0.55);
+    skyG.addColorStop(0, '#0a0e2a');
+    skyG.addColorStop(0.3, '#141840');
+    skyG.addColorStop(0.6, '#2a2050');
+    skyG.addColorStop(0.85, '#4a3060');
+    skyG.addColorStop(1, '#cc7040');
+    ctx.fillStyle = skyG;
+    ctx.fillRect(0, 0, W, H * 0.55);
+
+    // Milky way glow (vertical band)
+    const mwX = W * 0.45;
+    glow(mwX, H * 0.15, 80, 'rgb(100,120,200)', 0.08);
+    glow(mwX, H * 0.1, 50, 'rgb(140,160,240)', 0.06);
+    glow(mwX + 20, H * 0.25, 60, 'rgb(120,100,180)', 0.05);
+
+    // Stars — lots of them for milky way feel
+    seed = 400;
+    for (let i = 0; i < 200; i++) {
+      const sx = rand() * W, sy = rand() * H * 0.4;
+      const bright = 0.15 + rand() * 0.85;
+      // Denser near milky way center
+      const distMW = Math.abs(sx - mwX) / W;
+      if (distMW > 0.25 && rand() > 0.4) continue;
+      ctx.globalAlpha = bright;
+      const sz = rand() > 0.95 ? 1.5 : (rand() > 0.8 ? 1 : 0.5);
+      const sc = rand() > 0.9 ? '#ffd8a0' : (rand() > 0.85 ? '#a0c0ff' : '#ffffee');
+      if (sz > 1.2) star4(sx, sy, sz, sc);
+      else { ctx.fillStyle = sc; ctx.fillRect(sx, sy, sz, sz); }
+    }
+    ctx.globalAlpha = 1;
+
+    // Colorful nebula clouds
+    seed = 150;
+    for (let i = 0; i < 8; i++) {
+      const cx = W * 0.2 + rand() * W * 0.6, cy = rand() * H * 0.25;
+      const cr = 20 + rand() * 40;
+      const colors = ['rgb(200,120,80)', 'rgb(120,80,160)', 'rgb(80,100,180)', 'rgb(180,100,120)'];
+      glow(cx, cy, cr, colors[Math.floor(rand() * colors.length)], 0.04 + rand() * 0.03);
+    }
+
+    // Wispy clouds near horizon
+    seed = 100;
+    for (let i = 0; i < 6; i++) {
+      const cx = rand() * W, cy = H * 0.3 + rand() * H * 0.12;
+      const cw = 50 + rand() * 100, ch = 8 + rand() * 12;
+      ctx.globalAlpha = 0.1 + rand() * 0.1;
+      const colors = ['#e8a080', '#c090a0', '#d0a070'];
+      ellipse(cx, cy, cw / 2, ch / 2, colors[Math.floor(rand() * colors.length)]);
+      ellipse(cx - cw * 0.2, cy - ch * 0.2, cw * 0.3, ch * 0.4, colors[Math.floor(rand() * colors.length)]);
+    }
+    ctx.globalAlpha = 1;
+
+    // Moon — crescent
+    circle(W * 0.88, H * 0.08, 16, '#f0e8c0');
+    glow(W * 0.88, H * 0.08, 30, 'rgb(240,232,192)', 0.1);
+    circle(W * 0.885, H * 0.075, 14, '#141840');
+
+    // ---- UFO sneaking across the sky ----
+    const ufoX = W * 0.18, ufoY = H * 0.12;
+    // Beam
+    ctx.globalAlpha = 0.04;
+    ctx.fillStyle = '#80ff80';
+    ctx.beginPath();
+    ctx.moveTo(ufoX - 3, ufoY + 4);
+    ctx.lineTo(ufoX - 12, ufoY + 50);
+    ctx.lineTo(ufoX + 12, ufoY + 50);
+    ctx.lineTo(ufoX + 3, ufoY + 4);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    // Body
+    ellipse(ufoX, ufoY, 10, 3, '#889898');
+    ellipse(ufoX, ufoY - 2, 5, 3, '#a0b8c0');
+    // Dome
+    ctx.fillStyle = '#b0d8e0';
+    ctx.beginPath();
+    ctx.arc(ufoX, ufoY - 3, 4, Math.PI, 0);
+    ctx.fill();
+    // Lights
+    circle(ufoX - 6, ufoY + 1, 1, '#80ff80');
+    circle(ufoX, ufoY + 2, 1, '#ff8080');
+    circle(ufoX + 6, ufoY + 1, 1, '#80ff80');
+
+    // Shooting star
+    ctx.globalAlpha = 0.7;
+    ctx.strokeStyle = '#ffffcc';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.7, H * 0.05);
+    ctx.lineTo(W * 0.62, H * 0.12);
+    ctx.stroke();
+    ctx.globalAlpha = 0.3;
+    ctx.beginPath();
+    ctx.moveTo(W * 0.7, H * 0.05);
+    ctx.lineTo(W * 0.75, H * 0.03);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    // Mountain range — distant (3 layers)
+    seed = 200;
+    for (let layer = 0; layer < 3; layer++) {
+      const colors = ['#2a2840', '#1e2838', '#1a2230'];
+      ctx.fillStyle = colors[layer];
+      ctx.beginPath();
+      ctx.moveTo(0, H * 0.55);
+      for (let x = 0; x <= W; x += 4) {
+        const baseY = H * (0.38 - layer * 0.03);
+        const noise = Math.sin(x * 0.012 + layer * 2.5) * 35 + Math.sin(x * 0.035 + layer) * 18 + Math.sin(x * 0.07) * 5;
+        ctx.lineTo(x, baseY + noise);
+      }
+      ctx.lineTo(W, H * 0.55);
+      ctx.fill();
+    }
+
+    // Ground — dark earthy gradient
+    const groundG = ctx.createLinearGradient(0, H * 0.53, 0, H);
+    groundG.addColorStop(0, '#1a2a18');
+    groundG.addColorStop(0.3, '#141e10');
+    groundG.addColorStop(1, '#0a120a');
+    ctx.fillStyle = groundG;
+    ctx.fillRect(0, H * 0.53, W, H * 0.47);
+
+    // Grass/treeline transition
+    seed = 300;
+    for (let x = 0; x < W; x += 1.5) {
+      const gh = 3 + rand() * 8;
+      ctx.globalAlpha = 0.5 + rand() * 0.3;
+      rect(x, H * 0.53 - gh, 1, gh, `rgb(${25 + rand()*30},${55 + rand()*40},${20 + rand()*20})`);
+    }
+    ctx.globalAlpha = 1;
+
+    // Pine trees — far back row (silhouettes)
+    seed = 40;
+    for (let i = 0; i < 30; i++) {
+      const tx = rand() * W;
+      const tBase = H * 0.54 + rand() * 6;
+      const tH = 20 + rand() * 20;
+      const tW = 8 + rand() * 8;
+      ctx.fillStyle = `rgb(${14 + rand()*8},${24 + rand()*10},${14 + rand()*8})`;
+      ctx.beginPath();
+      ctx.moveTo(tx, tBase - tH);
+      ctx.lineTo(tx - tW / 2, tBase);
+      ctx.lineTo(tx + tW / 2, tBase);
+      ctx.fill();
+      rect(tx - 1, tBase, 2, 4, '#1a1208');
+    }
+
+    // Pine trees — mid row
+    seed = 50;
+    for (let i = 0; i < 20; i++) {
+      const tx = rand() * W;
+      const tBase = H * 0.57 + rand() * 10;
+      const tH = 30 + rand() * 28;
+      const tW = 12 + rand() * 10;
+      rect(tx - 2, tBase - tH * 0.25, 4, tH * 0.3, '#2a1808');
+      for (let l = 0; l < 4; l++) {
+        const ly = tBase - tH * 0.25 - l * tH * 0.2;
+        const lw = tW - l * 2.5;
+        ctx.fillStyle = ['#1a3a18','#1e4420','#224e28','#265830'][l];
+        ctx.beginPath();
+        ctx.moveTo(tx, ly - tH * 0.22);
+        ctx.lineTo(tx - lw / 2, ly);
+        ctx.lineTo(tx + lw / 2, ly);
+        ctx.fill();
+      }
+    }
+
+    // ---- Isuzu D-Max 4x4 with rooftop tent ----
+    const carX = W * 0.58, carY = H * 0.74;
+
+    // Shadow under vehicle
+    ctx.globalAlpha = 0.3;
+    ellipse(carX, carY + 4, 42, 5, '#000000');
+    ctx.globalAlpha = 1;
+
+    // Body — rugged ute shape
+    // Bed/tray
+    roundRect(carX - 32, carY - 12, 64, 16, 2, '#3a4a55');
+    // Cabin
+    roundRect(carX - 28, carY - 22, 30, 12, 2, '#405868');
+    // Windshield
+    ctx.fillStyle = '#6090b0';
+    ctx.beginPath();
+    ctx.moveTo(carX - 28, carY - 22);
+    ctx.lineTo(carX - 22, carY - 26);
+    ctx.lineTo(carX - 2, carY - 26);
+    ctx.lineTo(carX + 2, carY - 22);
+    ctx.fill();
+    // Rear windshield highlight
+    ctx.fillStyle = '#5080a0';
+    ctx.fillRect(carX + 2, carY - 21, 4, 8);
+    // Headlights
+    circle(carX - 32, carY - 6, 2, '#ffe8a0');
+    glow(carX - 32, carY - 6, 8, 'rgb(255,232,160)', 0.15);
+    // Tail lights
+    circle(carX + 32, carY - 6, 1.5, '#ff4444');
+    // Wheels
+    circle(carX - 20, carY + 4, 5, '#1a1a1a');
+    circle(carX - 20, carY + 4, 3, '#333');
+    circle(carX - 20, carY + 4, 1.5, '#555');
+    circle(carX + 22, carY + 4, 5, '#1a1a1a');
+    circle(carX + 22, carY + 4, 3, '#333');
+    circle(carX + 22, carY + 4, 1.5, '#555');
+    // Bull bar
+    rect(carX - 34, carY - 10, 3, 14, '#555');
+    rect(carX - 35, carY - 8, 2, 4, '#666');
+    // Roof rack
+    rect(carX - 26, carY - 23, 56, 1.5, '#555');
+
+    // ---- Rooftop tent (popped up) ----
+    const rtX = carX + 6, rtY = carY - 23;
+    // Tent base platform
+    rect(rtX - 22, rtY, 44, 2, '#665544');
+    // Tent body — canvas
+    ctx.fillStyle = '#8a7a60';
+    ctx.beginPath();
+    ctx.moveTo(rtX - 20, rtY);
+    ctx.lineTo(rtX - 18, rtY - 18);
+    ctx.lineTo(rtX + 18, rtY - 18);
+    ctx.lineTo(rtX + 20, rtY);
+    ctx.fill();
+    // Tent front face
+    ctx.fillStyle = '#7a6a50';
+    ctx.beginPath();
+    ctx.moveTo(rtX - 20, rtY);
+    ctx.lineTo(rtX - 18, rtY - 18);
+    ctx.lineTo(rtX - 10, rtY - 18);
+    ctx.lineTo(rtX - 10, rtY);
+    ctx.fill();
+    // Tent window
+    ctx.fillStyle = '#ffcc66';
+    ctx.globalAlpha = 0.5;
+    ctx.fillRect(rtX - 6, rtY - 14, 12, 8);
+    ctx.globalAlpha = 0.8;
+    ctx.fillStyle = '#ffeebb';
+    ctx.fillRect(rtX - 4, rtY - 12, 8, 5);
+    ctx.globalAlpha = 1;
+    // Ladder
+    rect(rtX - 24, rtY, 2, 26, '#555');
+    rect(rtX - 20, rtY, 2, 26, '#555');
+    for (let r = 0; r < 5; r++) {
+      rect(rtX - 24, rtY + 4 + r * 5, 6, 1, '#666');
+    }
+
+    // ---- Camp chairs ----
+    // Chair 1 (left of fire)
+    const ch1X = W * 0.34, ch1Y = H * 0.77;
+    // Legs
+    ctx.strokeStyle = '#666';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(ch1X - 4, ch1Y - 6); ctx.lineTo(ch1X - 6, ch1Y + 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ch1X + 4, ch1Y - 6); ctx.lineTo(ch1X + 6, ch1Y + 2); ctx.stroke();
+    // Seat canvas
+    ctx.fillStyle = '#cc4444';
+    ctx.fillRect(ch1X - 5, ch1Y - 8, 10, 3);
+    // Back
+    ctx.fillRect(ch1X - 5, ch1Y - 14, 2, 7);
+    ctx.fillStyle = '#aa3333';
+    ctx.fillRect(ch1X - 5, ch1Y - 14, 10, 2);
+
+    // Chair 2 (right of fire)
+    const ch2X = W * 0.47, ch2Y = H * 0.78;
+    ctx.strokeStyle = '#666';
+    ctx.beginPath(); ctx.moveTo(ch2X - 4, ch2Y - 6); ctx.lineTo(ch2X - 6, ch2Y + 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ch2X + 4, ch2Y - 6); ctx.lineTo(ch2X + 6, ch2Y + 2); ctx.stroke();
+    ctx.fillStyle = '#3366aa';
+    ctx.fillRect(ch2X - 5, ch2Y - 8, 10, 3);
+    ctx.fillRect(ch2X - 5, ch2Y - 14, 2, 7);
+    ctx.fillStyle = '#2255aa';
+    ctx.fillRect(ch2X - 5, ch2Y - 14, 10, 2);
+
+    // ---- Campfire ----
+    const fireX = W * 0.40, fireY = H * 0.80;
+    // Fire pit ring (stones)
+    seed = 610;
+    for (let i = 0; i < 10; i++) {
+      const angle = (i / 10) * Math.PI * 2;
+      const rx = fireX + Math.cos(angle) * 10;
+      const ry = fireY + Math.sin(angle) * 4;
+      circle(rx, ry, 2 + rand(), `rgb(${80+rand()*40},${70+rand()*30},${60+rand()*20})`);
+    }
+    // Logs
+    ctx.strokeStyle = '#3a2008';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(fireX - 8, fireY + 2); ctx.lineTo(fireX + 6, fireY - 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(fireX + 8, fireY + 2); ctx.lineTo(fireX - 4, fireY - 1); ctx.stroke();
+    ctx.lineWidth = 1;
+
+    // Fire glow (big warm area)
+    glow(fireX, fireY - 8, 50, 'rgb(255,100,20)', 0.1);
+    glow(fireX, fireY - 5, 25, 'rgb(255,160,40)', 0.15);
+    glow(fireX, fireY - 5, 12, 'rgb(255,220,80)', 0.2);
+
+    // Flames
+    seed = 600;
+    for (let i = 0; i < 8; i++) {
+      const fx = fireX - 5 + rand() * 10;
+      const fh = 6 + rand() * 14;
+      const fw = 2 + rand() * 4;
+      const colors = ['#ff3300', '#ff6600', '#ff9900', '#ffcc33', '#ffe066'];
+      ctx.fillStyle = colors[Math.floor(rand() * colors.length)];
+      ctx.beginPath();
+      ctx.moveTo(fx, fireY);
+      ctx.quadraticCurveTo(fx - fw, fireY - fh * 0.6, fx + rand() * 2 - 1, fireY - fh);
+      ctx.quadraticCurveTo(fx + fw, fireY - fh * 0.6, fx, fireY);
+      ctx.fill();
+    }
+    // Embers
+    seed = 620;
+    for (let i = 0; i < 5; i++) {
+      const ex = fireX - 3 + rand() * 6, ey = fireY - 10 - rand() * 15;
+      ctx.globalAlpha = 0.5 + rand() * 0.5;
+      circle(ex, ey, 0.5 + rand(), '#ffaa33');
+    }
+    ctx.globalAlpha = 1;
+
+    // ---- Cooler box near car ----
+    const coolX = carX - 38, coolY = carY + 1;
+    rect(coolX - 5, coolY - 6, 10, 7, '#2266aa');
+    rect(coolX - 5, coolY - 7, 10, 2, '#fff');
+
+    // ---- Pine trees — foreground (darker, bigger, framing edges) ----
+    seed = 70;
+    for (let i = 0; i < 6; i++) {
+      // Place on edges, leave center clear
+      let tx = rand() * W;
+      if (tx > W * 0.25 && tx < W * 0.75) tx = rand() > 0.5 ? W * 0.8 + rand() * W * 0.2 : rand() * W * 0.15;
+      const tBase = H * 0.68 + rand() * 20;
+      const tH = 55 + rand() * 35;
+      const tW = 22 + rand() * 14;
+      rect(tx - 3, tBase - tH * 0.2, 6, tH * 0.25, '#1a1008');
+      for (let l = 0; l < 5; l++) {
+        const ly = tBase - tH * 0.2 - l * tH * 0.18;
+        const lw = tW - l * 3;
+        ctx.fillStyle = ['#0e1e0e','#122612','#162e16','#1a361a','#1e3e1e'][l];
+        ctx.beginPath();
+        ctx.moveTo(tx, ly - tH * 0.18);
+        ctx.lineTo(tx - lw / 2, ly);
+        ctx.lineTo(tx + lw / 2, ly);
+        ctx.fill();
+      }
+    }
+
+    // String lights between trees
+    drawStringLights(W * 0.28, H * 0.5, W * 0.72, H * 0.48, 14, 8, ['#ffe066', '#ffcc44', '#ff9944', '#ffe088']);
+
+    // Warm ground glow from fire
+    glow(fireX, fireY, 80, 'rgb(200,100,30)', 0.06);
+  }
+
+  animateSparkles();
+}
+
+
+// ===== SPARKLE / PARTICLE ANIMATION =====
+let sparkleFrame = 0;
+let sparkleRAF = null;
+
+function animateSparkles() {
+  if (sparkleRAF) cancelAnimationFrame(sparkleRAF);
+  const canvas = document.getElementById('pixelBg');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  sparkleFrame = 0;
+
+  const baseImage = ctx.getImageData(0, 0, W, H);
+
+  let particles = [];
+  let sparkSeed = 999;
+  function srand() { sparkSeed = (sparkSeed * 16807) % 2147483647; return (sparkSeed - 1) / 2147483646; }
+
+  // Forest fireflies
+  for (let i = 0; i < 20; i++) {
+    particles.push({
+      x: srand() * W, y: H * 0.35 + srand() * H * 0.45,
+      baseX: srand() * W, baseY: H * 0.35 + srand() * H * 0.45,
+      size: 2 + srand() * 2,
+      speed: 0.3 + srand() * 0.5,
+      colors: ['#ffee88', '#ffcc44', '#ffe066'],
+      type: 'firefly'
+    });
+  }
+
+  function tick() {
+    sparkleFrame++;
+    ctx.putImageData(baseImage, 0, 0);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      const phase = (sparkleFrame * 0.025 + i * 1.7) % (Math.PI * 2);
+      const brightness = Math.sin(phase) * 0.5 + 0.5;
+
+      // Firefly drift
+      p.x = p.baseX + Math.sin(sparkleFrame * 0.008 + i * 2.3) * 20;
+      p.y = p.baseY + Math.cos(sparkleFrame * 0.012 + i * 1.8) * 10;
+
+      if (brightness > 0.2) {
+        const c = p.colors[Math.floor((sparkleFrame * 0.008 + i) % p.colors.length)];
+        ctx.globalAlpha = brightness * 0.8;
+        ctx.fillStyle = c;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * brightness, 0, Math.PI * 2);
+        ctx.fill();
+        // Glow
+        if (brightness > 0.5) {
+          try {
+            const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 4);
+            const hex = c.replace('#', '');
+            const rr = parseInt(hex.substring(0,2),16), gg = parseInt(hex.substring(2,4),16), bb = parseInt(hex.substring(4,6),16);
+            g.addColorStop(0, `rgba(${rr},${gg},${bb},${brightness * 0.2})`);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(p.x - p.size * 4, p.y - p.size * 4, p.size * 8, p.size * 8);
+          } catch(e) {}
+        }
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    sparkleRAF = requestAnimationFrame(tick);
+  }
+
+  tick();
+}
+
+// ===== STATE =====
+const STATE = {
+  view: 'admin',
+  adminTab: 'events',
+  adminBiz: null, // null = All Businesses, slug = specific
+  publicStep: 'select',
+  publicBiz: null, // slug from URL param ?biz=
+  selectedEvent: null,
+  selectedDate: null,
+  selectedSlot: null,
+  calMonth: new Date().getMonth(),
+  calYear: new Date().getFullYear(),
+  timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+};
+
+// ===== HELPERS =====
+const BIZ_COLORS = ['#7c5cfc', '#00d4ff', '#ff6bca', '#00e88f', '#ff9f43', '#f4a261', '#c77dba', '#48cae4'];
+const BIZ_EMOJIS = ['✨', '🏠', '🎓', '🍰', '🎨', '💼', '🌟', '🔮'];
+
+function slugify(str) {
+  return str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+function getBiz(slug) {
+  return DATA.businesses[slug] || null;
+}
+
+function getBizList() {
+  return Object.values(DATA.businesses).filter(b => b.active !== false);
+}
+
+function getAvailability(bizSlug) {
+  if (bizSlug) {
+    const biz = DATA.businesses[bizSlug];
+    if (biz && biz.availability) return biz.availability;
+  }
+  return DATA.availability; // global fallback
+}
+
+// ===== DATA =====
+function loadData() {
+  const saved = localStorage.getItem('starbook_data');
+  let data;
+  if (saved) {
+    data = JSON.parse(saved);
+  } else {
+    data = getDefaults();
+  }
+
+  // Migrations
+  data.settings = data.settings || { advanceBookingDays: 60, theme: 'forest' };
+  if (data.settings.advanceBookingDays === undefined) data.settings.advanceBookingDays = 60;
+  if (!data.settings.theme) data.settings.theme = 'forest';
+  if (!data.bookedSlots) data.bookedSlots = {};
+
+  // Migrate businesses from string array to entity map
+  if (Array.isArray(data.businesses)) {
+    const oldBiz = data.businesses;
+    data.businesses = {};
+    oldBiz.forEach((name, i) => {
+      const slug = slugify(name);
+      data.businesses[slug] = {
+        id: slug,
+        name: name,
+        slug: slug,
+        emoji: BIZ_EMOJIS[i % BIZ_EMOJIS.length],
+        description: '',
+        color: BIZ_COLORS[i % BIZ_COLORS.length],
+        availability: null, // null = use global
+        advanceBookingDays: null, // null = use global
+        active: true,
+      };
+    });
+
+    // Migrate events: business string -> businessId slug
+    (data.events || []).forEach(e => {
+      if (e.business !== undefined && e.businessId === undefined) {
+        e.businessId = e.business ? slugify(e.business) : '';
+        delete e.business;
+      }
+    });
+
+    // Migrate bookings: add businessId from their event
+    (data.bookings || []).forEach(b => {
+      if (b.businessId === undefined) {
+        const ev = (data.events || []).find(e => e.id === b.eventId);
+        b.businessId = ev ? ev.businessId : '';
+      }
+    });
+
+    // Migrate bookedSlots: wrap under __global__
+    if (data.bookedSlots && !data.bookedSlots.__global__) {
+      const old = { ...data.bookedSlots };
+      data.bookedSlots = { __global__: old };
+    }
+  }
+
+  // Migrate profile to campfire theme
+  if (data.profile && (data.profile.name === 'Mission Control' || data.profile.bio === 'Schedule a meeting across the cosmos')) {
+    data.profile = getDefaults().profile;
+  }
+
+  // Force theme to forest (only theme now)
+  data.settings.theme = 'forest';
+
+  // Ensure __global__ bucket exists
+  if (!data.bookedSlots.__global__) data.bookedSlots.__global__ = {};
+
+  // Migrate availability from single object to array
+  Object.keys(data.availability).forEach(d => {
+    const v = data.availability[d];
+    if (v && !Array.isArray(v)) {
+      data.availability[d] = [v];
+    }
+  });
+
+  // Migrate events (for non-array-business case too)
+  (data.events || []).forEach(e => {
+    if (e.business !== undefined && e.businessId === undefined) {
+      e.businessId = e.business ? slugify(e.business) : '';
+      delete e.business;
+    }
+    if (e.businessId === undefined) e.businessId = '';
+    if (e.customQuestions === undefined) e.customQuestions = '';
+  });
+
+  return data;
+}
+
+function getDefaults() {
+  return {
+    profile: {
+      name: 'Amanda',
+      bio: 'Grab a spot by the fire — let\'s chat',
+      emoji: '🔥'
+    },
+    businesses: {
+      'amanda-lxd': {
+        id: 'amanda-lxd', name: 'Amanda LXD', slug: 'amanda-lxd',
+        emoji: '✨', description: 'Creative direction & brand strategy',
+        color: '#7c5cfc', availability: null, advanceBookingDays: null, active: true,
+      },
+      'learning-bakehouse': {
+        id: 'learning-bakehouse', name: 'Learning Bakehouse', slug: 'learning-bakehouse',
+        emoji: '🎓', description: 'Education & workshop sessions',
+        color: '#00d4ff', availability: null, advanceBookingDays: null, active: true,
+      },
+    },
+    settings: { advanceBookingDays: 60, theme: 'forest' },
+    events: [
+      {
+        id: '1', name: 'Campfire Chit Chat',
+        description: 'Pull up a log and let\'s have a relaxed 30-minute chat about your ideas, goals, or whatever\'s on your mind',
+        duration: 30, color: 'orange', emoji: '🔥', active: true,
+        location: 'Google Meet', businessId: 'amanda-lxd', customQuestions: 'What would you love to chat about?',
+      },
+      {
+        id: '2', name: 'Deep Campfire Session',
+        description: 'A cozy 60-minute deep-dive — bring your big ideas and we\'ll map them out together',
+        duration: 60, color: 'green', emoji: '🏕️', active: true,
+        location: 'Zoom', businessId: 'learning-bakehouse', customQuestions: '',
+      },
+      {
+        id: '3', name: 'Quick Spark',
+        description: 'A fast 15-minute check-in to keep the fire going',
+        duration: 15, color: 'cyan', emoji: '✨', active: true,
+        location: 'Google Meet', businessId: 'amanda-lxd', customQuestions: '',
+      },
+    ],
+    availability: {
+      0: null,
+      1: [{ start: '09:00', end: '17:00' }],
+      2: [{ start: '09:00', end: '17:00' }],
+      3: [{ start: '09:00', end: '17:00' }],
+      4: [{ start: '09:00', end: '17:00' }],
+      5: [{ start: '09:00', end: '17:00' }],
+      6: null,
+    },
+    calendars: [
+      { id: 'c1', name: 'Work Calendar', provider: 'Google', color: '#4285f4', synced: true },
+      { id: 'c2', name: 'Personal', provider: 'iCloud', color: '#ff6bca', synced: true },
+      { id: 'c3', name: 'Team Shared', provider: 'Google', color: '#00e88f', synced: false },
+    ],
+    bookings: [
+      {
+        id: 'b1', eventId: '1', businessId: 'amanda-lxd', name: 'Alex Nova', email: 'alex@example.com',
+        date: getFutureDate(2), time: '10:00', status: 'confirmed', notes: 'Discuss Q2 roadmap'
+      },
+      {
+        id: 'b2', eventId: '3', businessId: 'amanda-lxd', name: 'Sam Stellar', email: 'sam@example.com',
+        date: getFutureDate(3), time: '14:00', status: 'confirmed', notes: ''
+      },
+      {
+        id: 'b3', eventId: '2', businessId: 'learning-bakehouse', name: 'Jordan Cosmos', email: 'jordan@example.com',
+        date: getFutureDate(5), time: '11:00', status: 'pending', notes: 'Project kickoff for Nebula v2'
+      },
+    ],
+    bookedSlots: { __global__: {} }
+  };
+}
+
+function getFutureDate(daysAhead) {
+  const d = new Date();
+  d.setDate(d.getDate() + daysAhead);
+  return d.toISOString().split('T')[0];
+}
+
+let DATA = loadData();
+
+function saveData() {
+  localStorage.setItem('starbook_data', JSON.stringify(DATA));
+}
+
+// ===== DOM HELPERS =====
+const $ = sel => document.querySelector(sel);
+const $$ = sel => document.querySelectorAll(sel);
+const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const EMOJIS = ['🚀','🛸','🌌','🪐','⭐','🌙','☄️','🔭','👾','🌍','💫','🛰️','🌟','🌠','🎯','💬','📞','🎙️'];
+
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+function formatDate(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+}
+
+function formatTime12(time24) {
+  const [h, m] = time24.split(':').map(Number);
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 || 12;
+  return `${h12}:${m.toString().padStart(2, '0')} ${ampm}`;
+}
+
+function getSlots(date, duration, bizSlug) {
+  const dow = new Date(date + 'T00:00:00').getDay();
+  const avail = getAvailability(bizSlug);
+  const ranges = avail[dow];
+  if (!ranges || !Array.isArray(ranges) || ranges.length === 0) return [];
+
+  // Check against __global__ booked slots (cross-business conflict)
+  const globalBooked = (DATA.bookedSlots.__global__ || {})[date] || [];
+  const slots = [];
+
+  for (const range of ranges) {
+    const [sh, sm] = range.start.split(':').map(Number);
+    const [eh, em] = range.end.split(':').map(Number);
+    const startMin = sh * 60 + sm;
+    const endMin = eh * 60 + em;
+
+    for (let m = startMin; m + duration <= endMin; m += 30) {
+      const h = Math.floor(m / 60);
+      const min = m % 60;
+      const timeStr = `${h.toString().padStart(2, '0')}:${min.toString().padStart(2, '0')}`;
+      if (!globalBooked.includes(timeStr)) {
+        slots.push(timeStr);
+      }
+    }
+  }
+  return slots.sort();
+}
+
+function isDateAvailable(dateStr, bizSlug) {
+  const d = new Date(dateStr + 'T00:00:00');
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  if (d < today) return false;
+
+  // Advance booking limit: per-biz override or global
+  let limit = DATA.settings.advanceBookingDays;
+  if (bizSlug) {
+    const biz = DATA.businesses[bizSlug];
+    if (biz && biz.advanceBookingDays !== null) limit = biz.advanceBookingDays;
+  }
+  if (limit && limit > 0) {
+    const maxDate = new Date();
+    maxDate.setDate(maxDate.getDate() + limit);
+    maxDate.setHours(23, 59, 59, 999);
+    if (d > maxDate) return false;
+  }
+
+  const dow = d.getDay();
+  const avail = getAvailability(bizSlug);
+  const dayAvail = avail[dow];
+  return dayAvail !== null && Array.isArray(dayAvail) && dayAvail.length > 0;
+}
+
+// ===== THEME =====
+function applyTheme(themeName) {
+  const theme = THEMES[themeName];
+  if (!theme) return;
+
+  // Apply CSS variables
+  const root = document.documentElement;
+  Object.entries(theme.vars).forEach(([k, v]) => {
+    root.style.setProperty(k, v);
+  });
+
+  // Clear old CSS backgrounds
+  const styleEl = document.getElementById('theme-styles');
+  styleEl.textContent = '';
+
+  // Draw pixel art background
+  drawPixelBg(themeName);
+
+  DATA.settings.theme = themeName;
+  saveData();
+}
+
+// ===== RENDER =====
+function render() {
+  const app = $('#app');
+  if (STATE.view === 'admin') {
+    app.innerHTML = renderAdmin();
+  } else {
+    app.innerHTML = renderPublic();
+  }
+}
+
+// ===== ADMIN RENDER =====
+function renderAdmin() {
+  const bizList = getBizList();
+  const bizOptions = bizList.map(b =>
+    `<option value="${b.slug}" ${STATE.adminBiz === b.slug ? 'selected' : ''}>${b.emoji} ${b.name}</option>`
+  ).join('');
+
+  const currentBiz = STATE.adminBiz ? getBiz(STATE.adminBiz) : null;
+  const availLabel = STATE.adminBiz && currentBiz
+    ? (currentBiz.availability ? 'Custom Schedule' : 'Global Schedule')
+    : 'Availability';
+
+  return `
+    <div class="admin-view">
+      <div class="header">
+        <div class="logo">
+          <div class="logo-icon">🔥</div>
+          <div>
+            <h1>Campfire</h1>
+            <p>Book a session with Amanda</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <select class="biz-switcher" onchange="switchAdminBiz(this.value)">
+            <option value="" ${!STATE.adminBiz ? 'selected' : ''}>📋 All Businesses</option>
+            ${bizOptions}
+          </select>
+          <button class="btn btn-ghost btn-sm" onclick="copyShareLink()">
+            🔗 Copy Link
+          </button>
+          <button class="btn btn-primary btn-sm" onclick="switchToPublic()">
+            👁 Preview
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab ${STATE.adminTab === 'events' ? 'active' : ''}" onclick="setTab('events')">Events</button>
+        <button class="tab ${STATE.adminTab === 'bookings' ? 'active' : ''}" onclick="setTab('bookings')">Bookings</button>
+        <button class="tab ${STATE.adminTab === 'availability' ? 'active' : ''}" onclick="setTab('availability')">${availLabel}</button>
+        <button class="tab ${STATE.adminTab === 'calendars' ? 'active' : ''}" onclick="setTab('calendars')">Calendars</button>
+      </div>
+
+      ${STATE.adminTab === 'events' ? renderEventsTab() : ''}
+      ${STATE.adminTab === 'bookings' ? renderBookingsTab() : ''}
+      ${STATE.adminTab === 'availability' ? renderAvailabilityTab() : ''}
+      ${STATE.adminTab === 'calendars' ? renderCalendarsTab() : ''}
+    </div>
+  `;
+}
+
+function renderEventsTab() {
+  const bizList = getBizList();
+
+  if (STATE.adminBiz) {
+    // Filtered: only show events for this business
+    const events = DATA.events.filter(e => e.businessId === STATE.adminBiz);
+    const biz = getBiz(STATE.adminBiz);
+    return `
+      <div class="event-grid">
+        ${events.map(ev => renderEventCard(ev)).join('')}
+        <div class="card new-event-card" onclick="createEvent()">
+          <div class="plus">+</div>
+          <span>New Event Type</span>
+        </div>
+      </div>
+      ${events.length === 0 ? `
+        <div class="empty-state">
+          <div class="icon">${biz ? biz.emoji : '📋'}</div>
+          <h3>No events for ${biz ? biz.name : 'this business'}</h3>
+          <p>Create your first event type to get started</p>
+        </div>
+      ` : ''}
+    `;
+  }
+
+  // "All" view: group events by business with section headers
+  const grouped = {};
+  const unassigned = [];
+  DATA.events.forEach(ev => {
+    if (ev.businessId && DATA.businesses[ev.businessId]) {
+      if (!grouped[ev.businessId]) grouped[ev.businessId] = [];
+      grouped[ev.businessId].push(ev);
+    } else {
+      unassigned.push(ev);
+    }
+  });
+
+  let html = '';
+  bizList.forEach(biz => {
+    const events = grouped[biz.slug] || [];
+    html += `
+      <div class="biz-section-header">
+        <span class="biz-dot" style="background:${biz.color}"></span>
+        <span>${biz.emoji} ${biz.name}</span>
+        <span class="biz-event-count">${events.length} event${events.length !== 1 ? 's' : ''}</span>
+      </div>
+      <div class="event-grid">
+        ${events.map(ev => renderEventCard(ev)).join('')}
+      </div>
+    `;
+  });
+
+  if (unassigned.length) {
+    html += `
+      <div class="biz-section-header">
+        <span class="biz-dot" style="background:var(--text-dim)"></span>
+        <span>Unassigned</span>
+        <span class="biz-event-count">${unassigned.length} event${unassigned.length !== 1 ? 's' : ''}</span>
+      </div>
+      <div class="event-grid">
+        ${unassigned.map(ev => renderEventCard(ev)).join('')}
+      </div>
+    `;
+  }
+
+  html += `
+    <div class="event-grid" style="margin-top:8px;">
+      <div class="card new-event-card" onclick="createEvent()">
+        <div class="plus">+</div>
+        <span>New Event Type</span>
+      </div>
+    </div>
+  `;
+  return html;
+}
+
+function renderEventCard(ev) {
+  const biz = ev.businessId ? getBiz(ev.businessId) : null;
+  return `
+    <div class="card event-card" data-color="${ev.color}">
+      <div class="event-card-header">
+        <div>
+          <div class="event-emoji">${ev.emoji}</div>
+          <h3>${ev.name}</h3>
+          ${biz ? `<span class="business-tag" style="border-color:${biz.color}; color:${biz.color}">${biz.emoji} ${biz.name}</span>` : ''}
+        </div>
+        <div class="toggle ${ev.active ? 'active' : ''}" onclick="toggleEvent('${ev.id}')"></div>
+      </div>
+      <p>${ev.description}</p>
+      <div class="event-meta">
+        <span>⏱ ${ev.duration} min</span>
+        <span>📍 ${ev.location}</span>
+      </div>
+      <div class="event-card-actions">
+        <button class="btn btn-outline btn-sm" onclick="editEvent('${ev.id}')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteEvent('${ev.id}')">Delete</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderBookingsTab() {
+  let bookings = DATA.bookings.filter(b => b.status !== 'cancelled');
+  if (STATE.adminBiz) {
+    bookings = bookings.filter(b => b.businessId === STATE.adminBiz);
+  }
+  const upcoming = bookings.sort((a, b) => a.date.localeCompare(b.date));
+
+  // Stats
+  const total = bookings.length;
+  const confirmed = bookings.filter(b => b.status === 'confirmed').length;
+  const pending = bookings.filter(b => b.status === 'pending').length;
+
+  return `
+    <div class="stats-row">
+      <div class="card stat-card">
+        <div class="stat-value">${total}</div>
+        <div class="stat-label">Total Bookings</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-value">${confirmed}</div>
+        <div class="stat-label">Confirmed</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-value">${pending}</div>
+        <div class="stat-label">Pending</div>
+      </div>
+    </div>
+
+    ${upcoming.length ? `
+      <div class="bookings-list">
+        ${upcoming.map(b => {
+          const ev = DATA.events.find(e => e.id === b.eventId) || { name: 'Unknown', duration: 30 };
+          const biz = b.businessId ? getBiz(b.businessId) : null;
+          const d = new Date(b.date + 'T00:00:00');
+          return `
+            <div class="card booking-item">
+              ${biz ? `<div class="booking-biz-dot" style="background:${biz.color}" title="${biz.name}"></div>` : ''}
+              <div class="booking-date">
+                <div class="day">${d.getDate()}</div>
+                <div class="month">${MONTHS[d.getMonth()].slice(0, 3)}</div>
+              </div>
+              <div class="booking-divider"></div>
+              <div class="booking-info">
+                <h4>${b.name}</h4>
+                <p>${ev.name}${biz && !STATE.adminBiz ? ` · <span style="color:${biz.color}">${biz.emoji} ${biz.name}</span>` : ''}${b.notes ? ' — ' + b.notes : ''}</p>
+              </div>
+              <div class="booking-time">${formatTime12(b.time)}</div>
+              <span class="booking-status status-${b.status}">${b.status}</span>
+              ${b.status === 'pending' ? `
+                <button class="btn btn-sm btn-outline" onclick="confirmBooking('${b.id}')">Confirm</button>
+              ` : ''}
+              <button class="btn btn-sm btn-danger" onclick="cancelBooking('${b.id}')">Cancel</button>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    ` : `
+      <div class="empty-state">
+        <div class="icon">🌑</div>
+        <h3>No bookings yet</h3>
+        <p>Share your booking link and watch your calendar fill up</p>
+      </div>
+    `}
+  `;
+}
+
+function renderAvailabilityTab() {
+  const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const isPerBiz = !!STATE.adminBiz;
+  const biz = isPerBiz ? getBiz(STATE.adminBiz) : null;
+  const hasCustom = biz && biz.availability !== null;
+
+  // Determine which availability to show
+  const avail = isPerBiz ? getAvailability(STATE.adminBiz) : DATA.availability;
+  const isEditable = !isPerBiz || hasCustom;
+
+  // Advance booking limit
+  const limitVal = isPerBiz && biz && biz.advanceBookingDays !== null
+    ? biz.advanceBookingDays
+    : DATA.settings.advanceBookingDays || 0;
+  const limitOptions = [
+    { val: 7, label: '1 week' },
+    { val: 14, label: '2 weeks' },
+    { val: 30, label: '30 days' },
+    { val: 60, label: '60 days' },
+    { val: 90, label: '90 days' },
+    { val: 0, label: 'Unlimited' },
+  ];
+
+  let bannerHtml = '';
+  if (isPerBiz) {
+    if (hasCustom) {
+      bannerHtml = `
+        <div class="biz-banner biz-banner-custom">
+          <span>🎨 Custom schedule for <strong>${biz.emoji} ${biz.name}</strong></span>
+          <button class="btn btn-ghost btn-sm" onclick="removeCustomAvail('${STATE.adminBiz}')">Revert to Global</button>
+        </div>
+      `;
+    } else {
+      bannerHtml = `
+        <div class="biz-banner biz-banner-global">
+          <span>📋 Using global schedule for <strong>${biz.emoji} ${biz.name}</strong></span>
+          <button class="btn btn-primary btn-sm" onclick="createCustomAvail('${STATE.adminBiz}')">Create Custom Schedule</button>
+        </div>
+      `;
+    }
+  }
+
+  const availSuffix = isPerBiz ? `,'${STATE.adminBiz}'` : '';
+
+  return `
+    ${bannerHtml}
+    <div class="section-title">${isPerBiz && biz ? biz.emoji + ' ' + biz.name + ' — ' : ''}Weekly Schedule</div>
+    <div class="avail-grid">
+      ${dayNames.map((name, i) => {
+        const dayAvail = avail[i];
+        return `
+          <div class="card day-card ${!isEditable ? 'day-card-readonly' : ''}">
+            ${isEditable ? `<div class="toggle ${dayAvail ? 'active' : ''}" onclick="toggleDay(${i}${availSuffix})"></div>` : ''}
+            <div class="day-name">${name.slice(0, 3)}</div>
+            <div class="day-times">
+              ${dayAvail && dayAvail.length > 0 ? `
+                ${dayAvail.map((r, idx) => `
+                  <div class="time-chip">
+                    ${formatTime12(r.start)} - ${formatTime12(r.end)}
+                    ${isEditable ? `<span class="remove-range" onclick="removeRange(${i}, ${idx}${availSuffix})">✕</span>` : ''}
+                  </div>
+                `).join('')}
+                ${isEditable ? `
+                  <button class="btn btn-sm btn-ghost" onclick="addRange(${i}${availSuffix})">+</button>
+                  <button class="btn btn-sm btn-ghost" onclick="editDayAvail(${i}${availSuffix})">Edit</button>
+                ` : ''}
+              ` : `
+                <span class="day-off">Day off</span>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="section-title" style="margin-top: 32px;">Booking Window</div>
+    <div class="card settings-card">
+      <div class="settings-row">
+        <label>Allow bookings up to</label>
+        <select onchange="saveAdvanceLimit(this.value${isPerBiz ? ",'" + STATE.adminBiz + "'" : ''})">
+          ${limitOptions.map(o => `
+            <option value="${o.val}" ${limitVal === o.val ? 'selected' : ''}>${o.label}</option>
+          `).join('')}
+        </select>
+        <span style="font-size:13px; color:var(--text-dim);">in advance${isPerBiz && biz ? ' for ' + biz.name : ''}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderCalendarsTab() {
+  return `
+    <div class="section-title">Connected Calendars</div>
+    <div class="calendar-list">
+      ${DATA.calendars.map(cal => `
+        <div class="card calendar-item">
+          <div class="calendar-dot" style="background: ${cal.color}"></div>
+          <div class="calendar-item-info">
+            <h4>${cal.name}</h4>
+            <p>${cal.provider}</p>
+          </div>
+          <div class="toggle ${cal.synced ? 'active' : ''}" onclick="toggleCalSync('${cal.id}')"></div>
+          ${cal.synced ? '<span class="synced-badge">Synced</span>' : ''}
+        </div>
+      `).join('')}
+    </div>
+    <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <button class="btn btn-outline" onclick="addCalendar('Google')">+ Connect Google Calendar</button>
+      <button class="btn btn-outline" onclick="addCalendar('iCloud')">+ Connect iCloud</button>
+      <button class="btn btn-outline" onclick="addCalendar('Outlook')">+ Connect Outlook</button>
+    </div>
+  `;
+}
+
+// ===== PUBLIC RENDER =====
+function renderPublic() {
+  const biz = STATE.publicBiz ? getBiz(STATE.publicBiz) : null;
+
+  return `
+    <div class="booking-view">
+      ${STATE.view === 'public' ? `
+        <button class="back-btn" onclick="switchToAdmin()">← Back to Admin</button>
+      ` : ''}
+
+      <div class="booking-profile">
+        <div class="booking-avatar">${biz ? biz.emoji : DATA.profile.emoji}</div>
+        <h2>${biz ? biz.name : DATA.profile.name}</h2>
+        <p>${biz && biz.description ? biz.description : DATA.profile.bio}</p>
+      </div>
+
+      ${STATE.publicStep === 'select' ? renderEventSelect() : ''}
+      ${STATE.publicStep === 'calendar' ? renderCalendarPicker() : ''}
+      ${STATE.publicStep === 'form' ? renderBookingForm() : ''}
+      ${STATE.publicStep === 'confirmed' ? renderConfirmation() : ''}
+    </div>
+  `;
+}
+
+function renderEventSelect() {
+  let active = DATA.events.filter(e => e.active);
+
+  // If viewing a specific business, only show its events
+  if (STATE.publicBiz) {
+    active = active.filter(e => e.businessId === STATE.publicBiz);
+  }
+
+  return `
+    <div class="event-type-list">
+      ${active.map(ev => {
+        const biz = ev.businessId ? getBiz(ev.businessId) : null;
+        return `
+          <div class="card event-type-option" data-color="${ev.color}" onclick="selectEvent('${ev.id}')">
+            <h3>${ev.emoji} ${ev.name}</h3>
+            ${biz && !STATE.publicBiz ? `<span class="business-tag" style="margin-bottom:6px; border-color:${biz.color}; color:${biz.color}">${biz.emoji} ${biz.name}</span>` : ''}
+            <p>${ev.description}</p>
+            <div class="duration">⏱ ${ev.duration} minutes  ·  📍 ${ev.location}</div>
+          </div>
+        `;
+      }).join('')}
+      ${active.length === 0 ? `
+        <div class="empty-state">
+          <div class="icon">🔍</div>
+          <h3>No events available</h3>
+          <p>Check back soon for available booking times</p>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderCalendarPicker() {
+  const ev = DATA.events.find(e => e.id === STATE.selectedEvent);
+  const bizSlug = ev ? ev.businessId : STATE.publicBiz;
+  const year = STATE.calYear;
+  const month = STATE.calMonth;
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const today = new Date();
+
+  let calCells = '';
+  DAYS.forEach(d => { calCells += `<div class="cal-dow">${d}</div>`; });
+
+  for (let i = 0; i < firstDay; i++) {
+    calCells += '<div class="cal-day empty"></div>';
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${year}-${(month + 1).toString().padStart(2, '0')}-${d.toString().padStart(2, '0')}`;
+    const isToday = d === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+    const avail = isDateAvailable(dateStr, bizSlug);
+    const selected = STATE.selectedDate === dateStr;
+    const hasSlots = avail && getSlots(dateStr, ev.duration, bizSlug).length > 0;
+
+    let cls = 'cal-day';
+    if (isToday) cls += ' today';
+    if (!avail) cls += ' disabled';
+    if (selected) cls += ' selected';
+    if (hasSlots && !selected) cls += ' has-slots';
+
+    calCells += `<div class="${cls}" onclick="${avail ? `selectDate('${dateStr}')` : ''}">${d}</div>`;
+  }
+
+  const slots = STATE.selectedDate ? getSlots(STATE.selectedDate, ev.duration, bizSlug) : [];
+
+  return `
+    <button class="back-btn" onclick="goBack('select')">← Back to event types</button>
+    <div class="tz-select">
+      🌍 Timezone:
+      <select onchange="STATE.timezone = this.value; render();">
+        <option>${STATE.timezone}</option>
+      </select>
+    </div>
+    <div class="booking-layout">
+      <div class="card cal-card">
+        <div class="cal-header">
+          <h3>${MONTHS[month]} ${year}</h3>
+          <div class="cal-nav">
+            <button onclick="prevMonth()">‹</button>
+            <button onclick="nextMonth()">›</button>
+          </div>
+        </div>
+        <div class="cal-grid">${calCells}</div>
+      </div>
+      <div class="card slots-card">
+        <h3>${ev.emoji} ${ev.name}</h3>
+        ${STATE.selectedDate ? `
+          <div class="slots-date">${formatDate(STATE.selectedDate)}</div>
+          ${slots.length ? `
+            <div class="slots-list">
+              ${slots.map(s => `
+                <button class="slot-btn ${STATE.selectedSlot === s ? 'selected' : ''}" onclick="selectSlot('${s}')">
+                  ${formatTime12(s)}
+                </button>
+              `).join('')}
+            </div>
+            ${STATE.selectedSlot ? `
+              <button class="btn btn-primary" style="width:100%; margin-top: 16px;" onclick="goToForm()">
+                Confirm Time →
+              </button>
+            ` : ''}
+          ` : `
+            <div class="no-slots">
+              <div class="icon">🌑</div>
+              No available slots on this day
+            </div>
+          `}
+        ` : `
+          <div class="no-slots">
+            <div class="icon">📅</div>
+            Select a date to see available times
+          </div>
+        `}
+      </div>
+    </div>
+  `;
+}
+
+function renderBookingForm() {
+  const ev = DATA.events.find(e => e.id === STATE.selectedEvent);
+  return `
+    <button class="back-btn" onclick="goBack('calendar')">← Back to calendar</button>
+    <div class="card form-card">
+      <h3>Almost there! ✨</h3>
+      <div class="form-summary">
+        ${ev.emoji} <strong>${ev.name}</strong> · ${ev.duration} min<br>
+        📅 ${formatDate(STATE.selectedDate)} at ${formatTime12(STATE.selectedSlot)}<br>
+        📍 ${ev.location}
+      </div>
+      ${ev.customQuestions ? `
+        <div class="custom-questions-box">
+          <div class="label">Please note</div>
+          ${ev.customQuestions}
+        </div>
+      ` : ''}
+      <div class="form-group">
+        <label>Your Name *</label>
+        <input type="text" id="bookName" placeholder="Your full name" required>
+      </div>
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="bookEmail" placeholder="you@email.com" required>
+      </div>
+      ${ev.customQuestions ? `
+        <div class="form-group">
+          <label>Your Answers / Additional Info</label>
+          <textarea id="bookAnswers" placeholder="Please answer the questions above..."></textarea>
+        </div>
+      ` : ''}
+      <div class="form-group">
+        <label>Notes (optional)</label>
+        <textarea id="bookNotes" placeholder="Any topics you'd like to discuss..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width: 100%;" onclick="submitBooking()">
+        Confirm Booking ✨
+      </button>
+    </div>
+  `;
+}
+
+function renderConfirmation() {
+  const ev = DATA.events.find(e => e.id === STATE.selectedEvent);
+  return `
+    <div class="card confirmation">
+      <div class="confirmation-icon">✓</div>
+      <h2>You're booked!</h2>
+      <p>A confirmation has been sent to your email.</p>
+      <div class="confirmation-details">
+        <div class="detail-row">
+          <span class="detail-label">Event</span>
+          <span class="detail-value">${ev.emoji} ${ev.name}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Date</span>
+          <span class="detail-value">${formatDate(STATE.selectedDate)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Time</span>
+          <span class="detail-value">${formatTime12(STATE.selectedSlot)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Duration</span>
+          <span class="detail-value">${ev.duration} minutes</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Location</span>
+          <span class="detail-value">${ev.location}</span>
+        </div>
+      </div>
+      <button class="btn btn-outline" onclick="resetPublic()">Book another time</button>
+    </div>
+  `;
+}
+
+// ===== ACTIONS =====
+function setTab(tab) { STATE.adminTab = tab; render(); }
+
+function switchAdminBiz(slug) {
+  STATE.adminBiz = slug || null;
+  render();
+}
+
+function switchToPublic() {
+  STATE.view = 'public';
+  STATE.publicStep = 'select';
+  STATE.publicBiz = STATE.adminBiz || null;
+  STATE.selectedEvent = null;
+  STATE.selectedDate = null;
+  STATE.selectedSlot = null;
+  render();
+}
+
+function switchToAdmin() {
+  STATE.view = 'admin';
+  render();
+}
+
+function selectEvent(id) {
+  STATE.selectedEvent = id;
+  STATE.publicStep = 'calendar';
+  STATE.selectedDate = null;
+  STATE.selectedSlot = null;
+  STATE.calMonth = new Date().getMonth();
+  STATE.calYear = new Date().getFullYear();
+  render();
+}
+
+function selectDate(dateStr) {
+  STATE.selectedDate = dateStr;
+  STATE.selectedSlot = null;
+  render();
+}
+
+function selectSlot(time) {
+  STATE.selectedSlot = time;
+  render();
+}
+
+function prevMonth() {
+  STATE.calMonth--;
+  if (STATE.calMonth < 0) { STATE.calMonth = 11; STATE.calYear--; }
+  render();
+}
+
+function nextMonth() {
+  STATE.calMonth++;
+  if (STATE.calMonth > 11) { STATE.calMonth = 0; STATE.calYear++; }
+  render();
+}
+
+function goBack(step) {
+  STATE.publicStep = step;
+  if (step === 'select') {
+    STATE.selectedEvent = null;
+    STATE.selectedDate = null;
+    STATE.selectedSlot = null;
+  }
+  if (step === 'calendar') {
+    STATE.selectedSlot = null;
+  }
+  render();
+}
+
+function goToForm() {
+  STATE.publicStep = 'form';
+  render();
+}
+
+function submitBooking() {
+  const name = $('#bookName').value.trim();
+  const email = $('#bookEmail').value.trim();
+  const notes = $('#bookNotes').value.trim();
+  const answers = document.getElementById('bookAnswers') ? document.getElementById('bookAnswers').value.trim() : '';
+
+  if (!name || !email) {
+    alert('Please fill in your name and email');
+    return;
+  }
+
+  const ev = DATA.events.find(e => e.id === STATE.selectedEvent);
+  const bizId = ev ? ev.businessId : '';
+
+  const booking = {
+    id: uid(),
+    eventId: STATE.selectedEvent,
+    businessId: bizId,
+    name, email, notes,
+    answers,
+    date: STATE.selectedDate,
+    time: STATE.selectedSlot,
+    status: 'confirmed'
+  };
+
+  DATA.bookings.push(booking);
+
+  // Track in __global__ bucket for cross-business conflict
+  if (!DATA.bookedSlots.__global__) DATA.bookedSlots.__global__ = {};
+  if (!DATA.bookedSlots.__global__[STATE.selectedDate]) {
+    DATA.bookedSlots.__global__[STATE.selectedDate] = [];
+  }
+  DATA.bookedSlots.__global__[STATE.selectedDate].push(STATE.selectedSlot);
+
+  // Also track per-business
+  if (bizId) {
+    if (!DATA.bookedSlots[bizId]) DATA.bookedSlots[bizId] = {};
+    if (!DATA.bookedSlots[bizId][STATE.selectedDate]) {
+      DATA.bookedSlots[bizId][STATE.selectedDate] = [];
+    }
+    DATA.bookedSlots[bizId][STATE.selectedDate].push(STATE.selectedSlot);
+  }
+
+  saveData();
+  STATE.publicStep = 'confirmed';
+  render();
+}
+
+function resetPublic() {
+  STATE.publicStep = 'select';
+  STATE.selectedEvent = null;
+  STATE.selectedDate = null;
+  STATE.selectedSlot = null;
+  render();
+}
+
+function toggleEvent(id) {
+  const ev = DATA.events.find(e => e.id === id);
+  if (ev) { ev.active = !ev.active; saveData(); render(); }
+}
+
+function deleteEvent(id) {
+  if (confirm('Delete this event type?')) {
+    DATA.events = DATA.events.filter(e => e.id !== id);
+    saveData();
+    render();
+  }
+}
+
+function confirmBooking(id) {
+  const b = DATA.bookings.find(x => x.id === id);
+  if (b) { b.status = 'confirmed'; saveData(); render(); }
+}
+
+function cancelBooking(id) {
+  const b = DATA.bookings.find(x => x.id === id);
+  if (b) { b.status = 'cancelled'; saveData(); render(); }
+}
+
+// ===== AVAILABILITY =====
+function getAvailTarget(bizSlug) {
+  if (bizSlug && DATA.businesses[bizSlug] && DATA.businesses[bizSlug].availability) {
+    return DATA.businesses[bizSlug].availability;
+  }
+  return DATA.availability;
+}
+
+function toggleDay(day, bizSlug) {
+  const target = getAvailTarget(bizSlug);
+  if (target[day]) {
+    target[day] = null;
+  } else {
+    target[day] = [{ start: '09:00', end: '17:00' }];
+  }
+  saveData();
+  render();
+}
+
+function addRange(day, bizSlug) {
+  const target = getAvailTarget(bizSlug);
+  if (!target[day]) target[day] = [];
+  target[day].push({ start: '12:00', end: '13:00' });
+  saveData();
+  render();
+}
+
+function removeRange(day, idx, bizSlug) {
+  const target = getAvailTarget(bizSlug);
+  if (!target[day]) return;
+  target[day].splice(idx, 1);
+  if (target[day].length === 0) target[day] = null;
+  saveData();
+  render();
+}
+
+function createCustomAvail(bizSlug) {
+  const biz = DATA.businesses[bizSlug];
+  if (!biz) return;
+  // Clone global availability as starting point
+  biz.availability = JSON.parse(JSON.stringify(DATA.availability));
+  saveData();
+  render();
+}
+
+function removeCustomAvail(bizSlug) {
+  const biz = DATA.businesses[bizSlug];
+  if (!biz) return;
+  biz.availability = null;
+  saveData();
+  render();
+}
+
+function saveAdvanceLimit(val, bizSlug) {
+  if (bizSlug && DATA.businesses[bizSlug]) {
+    DATA.businesses[bizSlug].advanceBookingDays = parseInt(val) || 0;
+  } else {
+    DATA.settings.advanceBookingDays = parseInt(val) || 0;
+  }
+  saveData();
+  showToast('Booking window updated!');
+}
+
+function toggleCalSync(id) {
+  const cal = DATA.calendars.find(c => c.id === id);
+  if (cal) { cal.synced = !cal.synced; saveData(); render(); }
+}
+
+function addCalendar(provider) {
+  const colors = ['#4285f4', '#ff6bca', '#00e88f', '#ff9f43', '#00d4ff', '#7c5cfc'];
+  DATA.calendars.push({
+    id: uid(),
+    name: `${provider} Calendar`,
+    provider,
+    color: colors[DATA.calendars.length % colors.length],
+    synced: true
+  });
+  saveData();
+  render();
+  showToast('Calendar connected!');
+}
+
+function copyShareLink() {
+  const base = window.location.href.split('?')[0];
+  let url;
+  if (STATE.adminBiz) {
+    url = base + '?biz=' + STATE.adminBiz;
+  } else {
+    url = base + '?view=public';
+  }
+  navigator.clipboard.writeText(url).then(() => showToast('Link copied to clipboard!'));
+}
+
+function showToast(msg) {
+  const toast = $('#copyToast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// ===== MODALS =====
+function openModal(html) {
+  $('#modalContent').innerHTML = html;
+  $('#modalOverlay').classList.add('active');
+}
+
+function closeModal() {
+  $('#modalOverlay').classList.remove('active');
+}
+
+$('#modalOverlay').addEventListener('click', e => {
+  if (e.target === $('#modalOverlay')) closeModal();
+});
+
+function eventFormFields(ev) {
+  const name = ev ? ev.name : '';
+  const desc = ev ? ev.description : '';
+  const dur = ev ? ev.duration : 30;
+  const loc = ev ? ev.location : 'Google Meet';
+  const color = ev ? ev.color : 'purple';
+  const emoji = ev ? ev.emoji : '🚀';
+  const bizId = ev ? ev.businessId : (STATE.adminBiz || '');
+  const cq = ev ? ev.customQuestions : '';
+
+  const bizList = getBizList();
+
+  return `
+    <div class="form-group">
+      <label>Event Name</label>
+      <input type="text" id="evName" placeholder="e.g. Discovery Call" value="${name}">
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="evDesc" placeholder="What's this meeting about?">${desc}</textarea>
+    </div>
+    <div class="form-group">
+      <label>Business</label>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <select id="evBusiness" style="flex:1; padding:12px 16px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-input); color:var(--text); font-size:14px; outline:none;">
+          <option value="">None</option>
+          ${bizList.map(b => `<option value="${b.slug}" ${bizId === b.slug ? 'selected' : ''}>${b.emoji} ${b.name}</option>`).join('')}
+        </select>
+        <button class="btn btn-ghost btn-sm" onclick="manageBusinesses()">Manage</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Duration (minutes)</label>
+      <select id="evDuration">
+        ${[15, 30, 45, 60, 90, 120].map(d => `<option value="${d}" ${dur === d ? 'selected' : ''}>${d} min</option>`).join('')}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Location</label>
+      <select id="evLocation">
+        ${['Google Meet', 'Zoom', 'Microsoft Teams', 'Phone Call', 'In Person'].map(l => `<option ${loc === l ? 'selected' : ''}>${l}</option>`).join('')}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Custom Questions / Instructions for Booker</label>
+      <textarea id="evCustomQ" placeholder="Questions the booker should answer or info they should know before booking...">${cq}</textarea>
+    </div>
+    <div class="form-group">
+      <label>Color</label>
+      <div class="color-options">
+        ${['purple', 'cyan', 'orange', 'green'].map(c => `<div class="color-option ${color === c ? 'selected' : ''}" data-c="${c}" onclick="pickColor(this)"></div>`).join('')}
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Emoji</label>
+      <div class="emoji-options">
+        ${EMOJIS.map(em => `<div class="emoji-option ${emoji === em ? 'selected' : ''}" onclick="pickEmoji(this)">${em}</div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function createEvent() {
+  openModal(`
+    <h2>New Event Type</h2>
+    ${eventFormFields(null)}
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveNewEvent()">Create Event</button>
+    </div>
+  `);
+}
+
+function editEvent(id) {
+  const ev = DATA.events.find(e => e.id === id);
+  if (!ev) return;
+
+  openModal(`
+    <h2>Edit Event Type</h2>
+    ${eventFormFields(ev)}
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEditEvent('${id}')">Save Changes</button>
+    </div>
+  `);
+}
+
+function editDayAvail(day, bizSlug) {
+  const target = getAvailTarget(bizSlug);
+  const avail = target[day] || [{ start: '09:00', end: '17:00' }];
+  const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  window._editRanges = JSON.parse(JSON.stringify(avail));
+  window._editBizSlug = bizSlug || null;
+  renderDayModal(day, dayNames[day]);
+}
+
+function renderDayModal(day, dayName) {
+  const ranges = window._editRanges;
+  const bizArg = window._editBizSlug ? `,'${window._editBizSlug}'` : '';
+  openModal(`
+    <h2>${dayName} Hours</h2>
+    <div id="rangeEditor">
+      ${ranges.map((r, i) => `
+        <div class="range-row">
+          <input type="time" id="rs_${i}" value="${r.start}">
+          <span style="color:var(--text-dim);">to</span>
+          <input type="time" id="re_${i}" value="${r.end}">
+          ${ranges.length > 1 ? `<button class="range-remove" onclick="modalRemoveRange(${day}, ${i}, '${dayName}')">✕</button>` : ''}
+        </div>
+      `).join('')}
+    </div>
+    <button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="modalAddRange(${day}, '${dayName}')">+ Add time range</button>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveDayAvail(${day}${bizArg})">Save</button>
+    </div>
+  `);
+}
+
+function modalAddRange(day, dayName) {
+  collectModalRanges();
+  window._editRanges.push({ start: '12:00', end: '13:00' });
+  renderDayModal(day, dayName);
+}
+
+function modalRemoveRange(day, idx, dayName) {
+  collectModalRanges();
+  window._editRanges.splice(idx, 1);
+  renderDayModal(day, dayName);
+}
+
+function collectModalRanges() {
+  window._editRanges.forEach((r, i) => {
+    const s = document.getElementById(`rs_${i}`);
+    const e = document.getElementById(`re_${i}`);
+    if (s) r.start = s.value;
+    if (e) r.end = e.value;
+  });
+}
+
+function manageBusinesses() {
+  const bizList = getBizList();
+  openModal(`
+    <h2>Manage Businesses</h2>
+    <div class="biz-list" id="bizList">
+      ${bizList.map(b => `
+        <div class="biz-item">
+          <span class="biz-dot" style="background:${b.color}; width:10px; height:10px; border-radius:50%; flex-shrink:0;"></span>
+          <span style="flex:1">${b.emoji} ${b.name}</span>
+          <button class="btn btn-ghost btn-sm" onclick="editBusiness('${b.slug}')">Edit</button>
+          <button onclick="removeBusiness('${b.slug}')">✕</button>
+        </div>
+      `).join('')}
+      ${bizList.length === 0 ? '<p style="color:var(--text-dim); font-size:13px;">No businesses yet</p>' : ''}
+    </div>
+    <div class="biz-add-row">
+      <input type="text" id="newBizName" placeholder="New business name...">
+      <button class="btn btn-primary btn-sm" onclick="addBusiness()">Add</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Done</button>
+    </div>
+  `);
+}
+
+function editBusiness(slug) {
+  const biz = DATA.businesses[slug];
+  if (!biz) return;
+  openModal(`
+    <h2>Edit Business</h2>
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" id="bizEditName" value="${biz.name}">
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="bizEditDesc" placeholder="What does this business do?">${biz.description || ''}</textarea>
+    </div>
+    <div class="form-group">
+      <label>Emoji</label>
+      <div class="emoji-options">
+        ${BIZ_EMOJIS.concat(['🏢','🎯','💡','📚','🛍️','🔬','🎵','🏋️']).map(em => `
+          <div class="emoji-option ${biz.emoji === em ? 'selected' : ''}" onclick="pickEmoji(this)">${em}</div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Color</label>
+      <div class="color-options">
+        ${BIZ_COLORS.map(c => `
+          <div class="color-swatch ${biz.color === c ? 'selected' : ''}" style="background:${c}; width:32px; height:32px; border-radius:8px; cursor:pointer; border:2px solid ${biz.color === c ? '#fff' : 'transparent'};" onclick="pickBizColor(this, '${c}')"></div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="manageBusinesses()">Back</button>
+      <button class="btn btn-primary" onclick="saveBusiness('${slug}')">Save</button>
+    </div>
+  `);
+}
+
+function pickBizColor(el, color) {
+  el.closest('.color-options').querySelectorAll('.color-swatch').forEach(s => {
+    s.style.border = '2px solid transparent';
+  });
+  el.style.border = '2px solid #fff';
+  el.dataset.selected = color;
+}
+
+function saveBusiness(slug) {
+  const biz = DATA.businesses[slug];
+  if (!biz) return;
+  biz.name = $('#bizEditName').value.trim() || biz.name;
+  biz.description = $('#bizEditDesc').value.trim();
+  const selectedEmoji = $('.emoji-option.selected');
+  if (selectedEmoji) biz.emoji = selectedEmoji.textContent.trim();
+  const selectedColor = document.querySelector('.color-swatch[style*="border: 2px solid rgb(255, 255, 255)"], .color-swatch[style*="border:2px solid #fff"]');
+  if (selectedColor && selectedColor.dataset.selected) biz.color = selectedColor.dataset.selected;
+  saveData();
+  manageBusinesses();
+  render();
+}
+
+function addBusiness() {
+  const input = $('#newBizName');
+  const name = input.value.trim();
+  if (!name) return;
+  const slug = slugify(name);
+  if (DATA.businesses[slug]) {
+    alert('Business already exists');
+    return;
+  }
+  const idx = Object.keys(DATA.businesses).length;
+  DATA.businesses[slug] = {
+    id: slug, name, slug,
+    emoji: BIZ_EMOJIS[idx % BIZ_EMOJIS.length],
+    description: '',
+    color: BIZ_COLORS[idx % BIZ_COLORS.length],
+    availability: null,
+    advanceBookingDays: null,
+    active: true,
+  };
+  saveData();
+  manageBusinesses();
+}
+
+function removeBusiness(slug) {
+  if (!confirm('Remove this business? Events will become unassigned.')) return;
+  delete DATA.businesses[slug];
+  DATA.events.forEach(e => { if (e.businessId === slug) e.businessId = ''; });
+  DATA.bookings.forEach(b => { if (b.businessId === slug) b.businessId = ''; });
+  if (STATE.adminBiz === slug) STATE.adminBiz = null;
+  saveData();
+  manageBusinesses();
+}
+
+function pickColor(el) {
+  $$('.color-option').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function pickEmoji(el) {
+  $$('.emoji-option').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function getEventFormValues() {
+  const name = $('#evName').value.trim();
+  if (!name) { alert('Please enter an event name'); return null; }
+  return {
+    name,
+    description: $('#evDesc').value.trim(),
+    duration: parseInt($('#evDuration').value),
+    location: $('#evLocation').value,
+    businessId: $('#evBusiness').value,
+    customQuestions: $('#evCustomQ').value.trim(),
+    color: $('.color-option.selected')?.dataset.c || 'purple',
+    emoji: $('.emoji-option.selected')?.textContent || '🚀',
+  };
+}
+
+function saveNewEvent() {
+  const vals = getEventFormValues();
+  if (!vals) return;
+
+  DATA.events.push({
+    id: uid(),
+    ...vals,
+    active: true
+  });
+
+  saveData();
+  closeModal();
+  render();
+}
+
+function saveEditEvent(id) {
+  const ev = DATA.events.find(e => e.id === id);
+  if (!ev) return;
+  const vals = getEventFormValues();
+  if (!vals) return;
+
+  Object.assign(ev, vals);
+  saveData();
+  closeModal();
+  render();
+}
+
+function saveDayAvail(day, bizSlug) {
+  collectModalRanges();
+  const ranges = window._editRanges;
+
+  // Validate
+  for (const r of ranges) {
+    const [sh, sm] = r.start.split(':').map(Number);
+    const [eh, em] = r.end.split(':').map(Number);
+    if (sh * 60 + sm >= eh * 60 + em) {
+      alert('End time must be after start time for each range');
+      return;
+    }
+  }
+
+  // Sort by start
+  ranges.sort((a, b) => {
+    const [ah, am] = a.start.split(':').map(Number);
+    const [bh, bm] = b.start.split(':').map(Number);
+    return (ah * 60 + am) - (bh * 60 + bm);
+  });
+
+  // Check overlaps
+  for (let i = 1; i < ranges.length; i++) {
+    const [prevEh, prevEm] = ranges[i - 1].end.split(':').map(Number);
+    const [curSh, curSm] = ranges[i].start.split(':').map(Number);
+    if (curSh * 60 + curSm < prevEh * 60 + prevEm) {
+      alert('Time ranges cannot overlap');
+      return;
+    }
+  }
+
+  const target = getAvailTarget(bizSlug);
+  target[day] = ranges;
+  saveData();
+  closeModal();
+  render();
+}
+
+// ===== INIT =====
+(function initRoute() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('biz')) {
+    const bizSlug = params.get('biz');
+    if (DATA.businesses[bizSlug]) {
+      STATE.view = 'public';
+      STATE.publicBiz = bizSlug;
+    }
+  } else if (params.get('view') === 'public') {
+    STATE.view = 'public';
+  }
+})();
+
+applyTheme(DATA.settings.theme);
+render();
+
+// Redraw on resize
+window.addEventListener('resize', () => drawPixelBg(DATA.settings.theme));
+</script>
+</body>
+</html>
